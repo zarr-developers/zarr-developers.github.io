@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Zarr
   text: The open foundation for chunked, compressed, N-dimensional arrays
-  tagline: A specification, implementations in 10 languages, and an ecosystem of datasets and tools, built by an open community.
+  tagline: A specification, implementations in 11 languages, and an ecosystem of datasets and tools, built by an open community.
   # Hero image area is filled by ZarrHero.vue via the home-hero-image
   # theme slot (see .vitepress/theme/index.ts).
   actions:
@@ -22,7 +22,7 @@ features:
     link: https://zarr-specs.readthedocs.io/
   - icon: ⚙️
     title: Implementations
-    details: Libraries in 10 languages — Python, Rust, C, C++, Java, JavaScript, Julia, R, OCaml, Elixir.
+    details: Libraries in 11 languages — Python, Rust, C, C++, Java, JavaScript, Fortran, Julia, R, OCaml, Elixir.
     link: /implementations
   - icon: 📦
     title: Datasets
