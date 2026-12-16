@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { implementations } from '../data/implementations'
+import { affiliated } from '../data/affiliated'
 
 const props = withDefaults(
   defineProps<{
@@ -45,10 +46,40 @@ const filtered = computed(() => {
       i.name.toLowerCase().includes(q),
   )
 })
+
+// Implementations that are Zarr Affiliated Projects (see
+// /affiliated-projects/), matched by GitHub repository.
+const affiliatedHrefs = new Set(
+  affiliated
+    .filter((p) => p.kind === 'implementation')
+    .map((p) => `https://github.com/${p.repo}`.toLowerCase()),
+)
+const isAffiliated = (href: string) =>
+  affiliatedHrefs.has(href.replace(/\/+$/, '').toLowerCase())
+
+// The full page splits the grid into affiliated projects (top) and
+// community implementations; the compact home grid stays a single list.
+const groups = computed(() => {
+  if (props.compact) return [{ key: 'all', title: '', items: filtered.value }]
+  return [
+    {
+      key: 'affiliated',
+      title: 'Affiliated projects',
+      lead: 'Implementations that are Zarr Affiliated Projects.',
+      link: '/affiliated-projects/',
+      items: filtered.value.filter((i) => isAffiliated(i.href)),
+    },
+    {
+      key: 'community',
+      title: 'Community implementations',
+      items: filtered.value.filter((i) => !isAffiliated(i.href)),
+    },
+  ].filter((g) => g.items.length)
+})
 </script>
 
 <template>
-  <section class="zarr-impls zarr-section" aria-label="Implementations">
+  <section class="zarr-impls zarr-section" :class="{ 'is-full': !compact }" aria-label="Implementations">
     <div class="zarr-impls__top">
       <h2 class="zarr-impls__heading">Implementations</h2>
       <div class="zarr-impls__search-wrap">
@@ -64,47 +95,61 @@ const filtered = computed(() => {
     <p v-if="!filtered.length" class="zarr-impls__empty">
       No matches for <strong>"{{ query }}"</strong>. Try a language name like <em>python</em>, <em>rust</em>, or <em>java</em>.
     </p>
-    <div v-else class="zarr-impls__grid" :class="{ 'is-compact': compact }">
-      <article
-        v-for="i in filtered"
-        :key="i.name"
-        class="zarr-impls__card"
-      >
-        <header class="zarr-impls__card-h">
-          <span class="zarr-impls__chip">
-            <img
-              class="zarr-impls__chip-icon"
-              :src="withBase(`/implementations/logos/${slugFor(i.language)}.svg`)"
-              :alt="''"
-              onerror="this.style.display='none'"
-            />
-            {{ i.language }}
-          </span>
-        </header>
-        <a
-          class="zarr-impls__name"
-          :href="i.href"
-          rel="noopener"
-          target="_blank"
-        >{{ i.name }}</a>
-        <div class="zarr-impls__pills">
-          <span v-if="i.v2" class="zarr-impls__badge zarr-impls__badge--v2">v2</span>
-          <span v-if="i.v3" class="zarr-impls__badge zarr-impls__badge--v3">v3</span>
+    <template v-else>
+      <div v-for="g in groups" :key="g.key" class="zarr-impls__group">
+        <div v-if="g.title" class="zarr-impls__group-h">
+          <h3 class="zarr-impls__group-title">{{ g.title }}</h3>
+          <p v-if="g.lead" class="zarr-impls__group-lead">
+            {{ g.lead }} <a :href="withBase(g.link)">Learn more</a>
+          </p>
         </div>
-        <img
-          v-if="i.activity"
-          class="zarr-impls__activity"
-          :src="i.activity"
-          :alt="`${i.name} activity`"
-          loading="lazy"
-          referrerpolicy="no-referrer"
-        />
-      </article>
-    </div>
+        <div class="zarr-impls__grid" :class="{ 'is-compact': compact }">
+          <article
+            v-for="i in g.items"
+            :key="i.name"
+            class="zarr-impls__card"
+          >
+            <header class="zarr-impls__card-h">
+              <span class="zarr-impls__chip">
+                <img
+                  class="zarr-impls__chip-icon"
+                  :src="withBase(`/implementations/logos/${slugFor(i.language)}.svg`)"
+                  :alt="''"
+                  onerror="this.style.display='none'"
+                />
+                {{ i.language }}
+              </span>
+            </header>
+            <a
+              class="zarr-impls__name"
+              :href="i.href"
+              rel="noopener"
+              target="_blank"
+            >{{ i.name }}</a>
+            <div class="zarr-impls__pills">
+              <span v-if="i.v2" class="zarr-impls__badge zarr-impls__badge--v2">v2</span>
+              <span v-if="i.v3" class="zarr-impls__badge zarr-impls__badge--v3">v3</span>
+            </div>
+            <img
+              v-if="i.activity"
+              class="zarr-impls__activity"
+              :src="i.activity"
+              :alt="`${i.name} activity`"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+          </article>
+        </div>
+      </div>
+    </template>
   </section>
 </template>
 
 <style scoped>
+/* Breathing room before the page prose that follows the grid. */
+.zarr-impls.is-full {
+  margin-bottom: 40px;
+}
 .zarr-impls__top {
   display: flex;
   align-items: center;
@@ -163,6 +208,26 @@ const filtered = computed(() => {
   padding: 1px 6px;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 12.5px;
+}
+.zarr-impls__group + .zarr-impls__group {
+  margin-top: 32px;
+}
+.zarr-impls__group-h {
+  margin: 0 0 12px;
+}
+.zarr-impls__group-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1.4;
+}
+.zarr-impls__group-lead {
+  font-size: 13.5px;
+  color: var(--vp-c-text-2);
+  margin: 4px 0 0;
 }
 .zarr-impls__grid {
   display: grid;
