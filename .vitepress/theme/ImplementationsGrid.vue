@@ -25,7 +25,7 @@ const slugFor = (language: string): string => {
 // each language. Keeps consecutive same-language cards adjacent so
 // the eye still groups them, without forcing a per-language container.
 const ordered = computed(() => {
-  const langOrder = ['Python', 'Rust', 'C++', 'C', 'JavaScript', 'Java', 'Julia', 'R', 'OCaml', 'Elixir']
+  const langOrder = ['Python', 'Rust', 'C++', 'C', 'JavaScript', 'Java', 'Fortran', 'MATLAB', 'Julia', 'R', 'OCaml', 'Elixir']
   const langIdx = (l: string) => {
     const i = langOrder.indexOf(l)
     return i === -1 ? langOrder.length : i

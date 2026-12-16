@@ -43,6 +43,9 @@ export const implementations: Implementation[] = [
     activity: 'https://img.shields.io/github/release-date-pre/manzt/zarrita.js' },
   { language: 'JavaScript', name: 'Zarr.js',    href: 'https://github.com/gzuidhof/zarr.js',             v2: true,  v3: false,
     activity: 'https://img.shields.io/github/release-date-pre/gzuidhof/zarr.js' },
+  // Fortran
+  { language: 'Fortran', name: 'zarr-fortran', href: 'https://github.com/jacobwilliams/zarr-fortran',    v2: true,  v3: true,
+    activity: 'https://img.shields.io/github/last-commit/jacobwilliams/zarr-fortran' },
   // MATLAB
   { language: 'MATLAB',  name: 'zarr-matlab',  href: 'https://github.com/catalystneuro/zarr-matlab',      v2: false, v3: true,
     activity: 'https://img.shields.io/github/release-date-pre/catalystneuro/zarr-matlab' },
