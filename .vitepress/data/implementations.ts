@@ -11,8 +11,6 @@ export const implementations: Implementation[] = [
   // Python
   { language: 'Python',  name: 'Zarr-Python',  href: 'https://github.com/zarr-developers/zarr-python', v2: true,  v3: true,
     activity: 'https://img.shields.io/github/release-date-pre/zarr-developers/zarr-python' },
-  { language: 'Python',  name: 'Zarrita',      href: 'https://github.com/scalableminds/zarrita',         v2: true,  v3: true,
-    activity: 'https://img.shields.io/github/last-commit/scalableminds/zarrita' },
   // Rust / Rust+Python+C
   { language: 'Rust',    name: 'zarrs',        href: 'https://github.com/LDeakin/zarrs',                 v2: true,  v3: true,
     activity: 'https://img.shields.io/github/release-date-pre/LDeakin/zarrs' },
@@ -32,10 +30,10 @@ export const implementations: Implementation[] = [
   { language: 'C++',     name: 'xtensor-zarr', href: 'https://github.com/xtensor-stack/xtensor-zarr',    v2: true,  v3: false,
     activity: 'https://img.shields.io/github/last-commit/xtensor-stack/xtensor-zarr' },
   // Java
-  { language: 'Java',    name: 'JZarr',        href: 'https://github.com/bcdev/jzarr',                   v2: true,  v3: true,
-    activity: 'https://img.shields.io/github/last-commit/bcdev/jzarr' },
   { language: 'Java',    name: 'zarr-java',    href: 'https://github.com/zarr-developers/zarr-java',     v2: true,  v3: true,
     activity: 'https://img.shields.io/github/release-date-pre/zarr-developers/zarr-java' },
+  { language: 'Java',    name: 'JZarr',        href: 'https://github.com/bcdev/jzarr',                   v2: true,  v3: true,
+    activity: 'https://img.shields.io/github/last-commit/bcdev/jzarr' },
   { language: 'Java',    name: 'n5-zarr',      href: 'https://github.com/saalfeldlab/n5-zarr',           v2: true,  v3: false,
     activity: 'https://img.shields.io/github/last-commit/saalfeldlab/n5-zarr' },
   { language: 'Java',    name: 'netCDF-Java',  href: 'https://github.com/Unidata/netcdf-java',           v2: true,  v3: false,
