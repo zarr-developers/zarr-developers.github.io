@@ -10,8 +10,6 @@ title: Zarr Implementations
 
 <ImplementationsGrid />
 
-[acquire-zarr](https://github.com/acquire-project/acquire-zarr) streams image data to Zarr v3 through C and Python APIs. It supports compression, multiscale output, and filesystem or S3-compatible storage. It does not support reading or random-access writing.
-
 ## Contributing
 
 Missing an implementation? [Open a PR](https://github.com/zarr-developers/zarr-developers.github.io/) to add it. The grid is data-driven from a single TS file, so contributions are a one-line edit plus a link.
