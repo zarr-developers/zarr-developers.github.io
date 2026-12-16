@@ -46,7 +46,7 @@ export const implementations: Implementation[] = [
   // MATLAB
   { language: 'MATLAB',  name: 'zarr-matlab',  href: 'https://github.com/catalystneuro/zarr-matlab',      v2: false, v3: true,
     activity: 'https://img.shields.io/github/release-date-pre/catalystneuro/zarr-matlab' },
-  { language: 'MATLAB',  name: 'zarr-matlab (zarrs)', href: 'https://github.com/scalableminds/zarr-matlab', v2: false, v3: true,
+  { language: 'MATLAB',  name: 'zarr-matlab (zarrs)', href: 'https://github.com/scalableminds/zarr-matlab', v2: true, v3: true,
     activity: 'https://img.shields.io/github/last-commit/scalableminds/zarr-matlab' },
   { language: 'MATLAB',  name: 'MATLAB-support-for-Zarr-files', href: 'https://github.com/mathworks/MATLAB-support-for-Zarr-files', v2: true, v3: false,
     activity: 'https://img.shields.io/github/last-commit/mathworks/MATLAB-support-for-Zarr-files' },
