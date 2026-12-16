@@ -66,8 +66,10 @@ endorsement of Zarr by the named organization.
 | `ldeo.png` | Lamont–Doherty Earth Observatory, Columbia University |
 | `leap.webp` | Learning the Earth with Artificial Intelligence and Physics (LEAP), Columbia University |
 | `microsoft.png` | Microsoft Corporation |
+| `mindearth.svg` | MindEarth |
 | `nasa.webp` | National Aeronautics and Space Administration (NASA) |
 | `ncar.svg` | NSF National Center for Atmospheric Research |
+| `nemar.svg` | Neuroelectromagnetic Data Archive and Tools Resource (NEMAR) |
 | `ome_logo.svg` | Open Microscopy Environment (OME) |
 | `pangeo.png` | Pangeo Project |
 | `scalableminds.svg` | scalable minds GmbH |

@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@zarr-developers/vitepress-theme": "github:zarr-developers/vitepress-theme#v0.1.0",
-    "js-yaml": "4.1.1",
+    "js-yaml": "4.3.2",
     "vitepress": "1.6.4"
   },
   "overrides": {

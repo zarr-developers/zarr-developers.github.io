@@ -1,8 +1,8 @@
 // .vitepress/data/datasets.ts
 //
 // Cross-domain balance required. Current per-domain counts:
-//   bio       : 1 (IDR)
-//   geo       : 6 (CMIP6, Earthmover Marketplace, MUR SST, NASA POWER, NWM, Planetary Computer)
+//   bio       : 2 (IDR, NEMAR)
+//   geo       : 7 (CMIP6, Earthmover Marketplace, MUR SST, NASA POWER, NWM, Planetary Computer, WSF)
 //   ml-hpc    : 0
 //   genomics  : 0
 //   other     : 1 (webKnossos)
@@ -66,11 +66,27 @@ export const datasets: Dataset[] = [
     domain: 'geo',
   },
   {
+    name: 'NEMAR',
+    href: 'https://nemar.org/',
+    blurb: 'Public archive of human electromagnetic data (EEG, MEG, iEEG, EMG) from 777 datasets. Every dataset is actively converted to Zarr and served through a Zarr API.',
+    hosting: 'NEMAR',
+    size: '~66 TB',
+    domain: 'bio',
+  },
+  {
     name: 'webKnossos',
     href: 'https://zarr.webknossos.org/',
     blurb: 'Connectomics datasets exposed as Zarr.',
     hosting: 'scalableminds GmbH',
     size: '70 TB',
     domain: 'other',
+  },
+  {
+    name: 'World Settlement Footprint (WSF)',
+    href: 'https://source.coop/mindearth/wsf',
+    blurb: 'Global 10 m GeoZarr of built-up areas, recording when settlements appeared, with biannual updates since 2016. Population data to follow.',
+    hosting: 'Source Cooperative',
+    size: '11 GB',
+    domain: 'geo',
   },
 ]

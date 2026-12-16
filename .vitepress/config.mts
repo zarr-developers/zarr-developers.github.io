@@ -13,7 +13,7 @@ export default defineConfig({
   extends: zarrConfig({
     site: 'zarr.dev',
     title: 'Zarr',
-    description: 'A specification, implementations in 11 languages, and an ecosystem of datasets and tools, built by an open community.',
+    description: 'A specification, implementations in 12 languages, and an ecosystem of datasets and tools, built by an open community.',
     repo: 'zarr-developers/zarr-developers.github.io',
     github: 'https://github.com/zarr-developers',
   }),

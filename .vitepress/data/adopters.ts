@@ -1,8 +1,8 @@
 // .vitepress/data/adopters.ts
 //
 // Cross-domain balance is required. Current per-domain counts:
-//   bio       : 5 (DANDI, HHMI Janelia, OME, scalableminds, WEBKNOSSOS)
-//   geo       : 9 (CarbonPlan, Earthmover, ESA, NASA, Pangeo, Unidata, LEAP, LDEO, NCAR)
+//   bio       : 6 (DANDI, HHMI Janelia, NEMAR, OME, scalableminds, WEBKNOSSOS)
+//   geo       : 10 (CarbonPlan, Earthmover, ESA, MindEarth, NASA, Pangeo, Unidata, LEAP, LDEO, NCAR)
 //   ml-hpc    : 0
 //   genomics  : 0
 //   other     : 3 (Google Research, Microsoft, Columbia)
@@ -69,11 +69,25 @@ export const adopters: Adopter[] = [
     domain: 'other',
   },
   {
+    name: 'MindEarth',
+    logo: '/adopters/logos/mindearth.svg',
+    href: 'https://www.mindearth.ai/',
+    blurb: 'Geospatial analytics and AI company that combines satellite data, AI models and mobility data for spatial planning, environmental monitoring and risk assessment.',
+    domain: 'geo',
+  },
+  {
     name: 'NASA',
     logo: '/adopters/logos/nasa.webp',
     href: 'https://www.nasa.gov/',
     blurb: 'Analysis-ready data store for chunked, N-dimensional arrays of geospatial data.',
     domain: 'geo',
+  },
+  {
+    name: 'NEMAR',
+    logo: '/adopters/logos/nemar.svg',
+    href: 'https://nemar.org/',
+    blurb: 'Public archive of human electromagnetic data (EEG, MEG, iEEG, EMG) from 777 datasets. Every dataset is actively converted to Zarr and served through a Zarr API.',
+    domain: 'bio',
   },
   {
     name: 'OME',
