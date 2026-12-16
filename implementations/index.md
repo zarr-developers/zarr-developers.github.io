@@ -5,7 +5,7 @@ title: Zarr Implementations
 <PageHero
   eyebrow="Implementations"
   headline="Use Zarr in your language."
-  lead="Zarr is an open specification with libraries in Python, Rust, JavaScript, C, C++, Java, Julia, R, OCaml, and Elixir. Pick the implementation that fits your stack — they all read and write the same on-disk format."
+  lead="Zarr is an open specification with libraries in Python, Rust, JavaScript, C, C++, Java, Julia, R, OCaml, and Elixir. Pick the implementation that fits your stack and its supported read or write operations."
 />
 
 <ImplementationsGrid />

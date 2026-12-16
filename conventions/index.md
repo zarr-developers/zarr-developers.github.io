@@ -10,7 +10,7 @@ Here are some of the conventions that are currently in use:
 - [BDZ](https://github.com/openssbd/bdz)
 - [GeoZarr](https://github.com/zarr-developers/geozarr-spec)
 - [NCZarr](https://docs.unidata.ucar.edu/nug/current/nczarr_head.html)
-- [OME-Zarr](https://github.com/ome/ome-zarr-py)
+- [OME-Zarr (NGFF)](https://ngff.openmicroscopy.org)
 - [Xarray](https://docs.xarray.dev/en/stable/internals/zarr-encoding-spec.html)
 
 If you're working on or know of a new convention and want to add it to the list, feel free to send a PR to the website [repository](https://github.com/zarr-developers/zarr-developers.github.io/).
