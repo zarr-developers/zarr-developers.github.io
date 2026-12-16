@@ -79,7 +79,7 @@ const groups = computed(() => {
 </script>
 
 <template>
-  <section class="zarr-impls zarr-section" aria-label="Implementations">
+  <section class="zarr-impls zarr-section" :class="{ 'is-full': !compact }" aria-label="Implementations">
     <div class="zarr-impls__top">
       <h2 class="zarr-impls__heading">Implementations</h2>
       <div class="zarr-impls__search-wrap">
@@ -146,6 +146,10 @@ const groups = computed(() => {
 </template>
 
 <style scoped>
+/* Breathing room before the page prose that follows the grid. */
+.zarr-impls.is-full {
+  margin-bottom: 40px;
+}
 .zarr-impls__top {
   display: flex;
   align-items: center;
