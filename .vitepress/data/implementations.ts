@@ -11,9 +11,13 @@ export const implementations: Implementation[] = [
   // Python
   { language: 'Python',  name: 'Zarr-Python',  href: 'https://github.com/zarr-developers/zarr-python', v2: true,  v3: true,
     activity: 'https://img.shields.io/github/release-date-pre/zarr-developers/zarr-python' },
+  { language: 'Python',  name: 'VirtualiZarr', href: 'https://github.com/zarr-developers/VirtualiZarr', v2: true,  v3: true,
+    activity: 'https://img.shields.io/github/release-date-pre/zarr-developers/VirtualiZarr' },
   // Rust / Rust+Python+C
   { language: 'Rust',    name: 'zarrs',        href: 'https://github.com/LDeakin/zarrs',                 v2: true,  v3: true,
     activity: 'https://img.shields.io/github/release-date-pre/LDeakin/zarrs' },
+  { language: 'Rust',    name: 'Icechunk',     href: 'https://github.com/earth-mover/icechunk',          v2: false, v3: true,
+    activity: 'https://img.shields.io/github/release-date-pre/earth-mover/icechunk' },
   // C / C++
   { language: 'C++', name: 'acquire-zarr', href: 'https://github.com/acquire-project/acquire-zarr', v2: false, v3: true,
     activity: 'https://img.shields.io/github/release-date/acquire-project/acquire-zarr' },
