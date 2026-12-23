@@ -47,12 +47,10 @@ const filtered = computed(() => {
   )
 })
 
-// Implementations that are Zarr Affiliated Projects (see
+// Grid entries that are Zarr Affiliated Projects (see
 // /affiliated-projects/), matched by GitHub repository.
 const affiliatedHrefs = new Set(
-  affiliated
-    .filter((p) => p.kind === 'implementation')
-    .map((p) => `https://github.com/${p.repo}`.toLowerCase()),
+  affiliated.map((p) => `https://github.com/${p.repo}`.toLowerCase()),
 )
 const isAffiliated = (href: string) =>
   affiliatedHrefs.has(href.replace(/\/+$/, '').toLowerCase())
